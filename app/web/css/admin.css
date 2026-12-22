@@ -1242,3 +1242,10 @@ label.ui-state-active{
 #voucherMsg label.ok { background-color: #dff0d8 !important; border-color: #3c763d !important; color: #2a6a2a !important; }
 #voucherMsg em { display: inline-block; width: auto; max-width: 100%; }
 #voucherMsg em label.err { display: inline-block !important; width: auto !important; max-width: 100%; box-sizing: border-box; }
+
+/* Currency box next to price fields: fit any currency code (AUD, NOK, CHF ...) instead of a fixed 26px box.
+   Icon boxes (phone, e-mail, date ...) keep their 26px size through min-width. */
+.pj-form-field-before,
+.pj-form-field-after { width: auto; min-width: 26px; }
+.pj-form-field-before abbr.pj-form-field-icon-text,
+.pj-form-field-after abbr.pj-form-field-icon-text { position: static; width: auto; min-width: 26px; padding: 0 7px; box-sizing: border-box; white-space: nowrap; }

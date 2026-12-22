@@ -97,6 +97,21 @@ class pjUtil extends pjToolkit
 		return $post_max_size;
 	}
 	
+	/**
+	 * Amount + currency for display only (front end, admin, e-mails, invoices, receipts).
+	 * Currencies shown as a code get a space between amount and code: "200 AUD", "NOK 200".
+	 * Symbol currencies keep the framework format ("$200", "€200"). Calculations and payments use the raw values, not this text.
+	 */
+	public static function formatCurrencySign($price, $currency, $separator = "")
+	{
+		if ($separator === "" && $price !== NULL && trim((string) $price) !== ''
+			&& preg_match('/^[A-Za-z]{3}$/', (string) parent::getCurrencySign($currency, FALSE)))
+		{
+			$separator = " ";
+		}
+		return parent::formatCurrencySign($price, $currency, $separator);
+	}
+
 	static public function calPrice($price, $return, $option_arr)
 	{
 		$sub_total = 0;
